@@ -1,0 +1,13 @@
+project_id = "cauxoqmknemnjaqajwbp"
+
+[functions.process-payment]
+verify_jwt = false
+
+[functions.wallet-topup]
+verify_jwt = false
+
+[functions.wallet-withdraw]
+verify_jwt = false
+
+[functions.moneroo-payment-callback]
+verify_jwt = false

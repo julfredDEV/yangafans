@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap');
+
+@layer base {
+  :root {
+    /* 
+      FANBASE Design System — Dark Premium + Violet
+      Base: Deep blue-black | Accent: Violet/Purple | Style: Luxe, exclusif
+    */
+    --background: 240 15% 6%;
+    --foreground: 0 0% 95%;
+
+    --card: 240 12% 9%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 240 12% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Violet accent */
+    --primary: 265 85% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 10% 14%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted: 240 10% 14%;
+    --muted-foreground: 240 5% 50%;
+
+    --accent: 240 10% 18%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 8% 18%;
+    --input: 240 8% 16%;
+    --ring: 265 85% 60%;
+
+    /* Ink — used for solid elements that need max contrast */
+    --ink: 0 0% 95%;
+    --ink-foreground: 240 15% 6%;
+
+    --radius: 9999px;
+
+    /* Functional palette */
+    --heart: 340 80% 55%;
+    --earn: 155 70% 45%;
+    --earn-light: 155 70% 20%;
+    --star: 38 92% 55%;
+    --blue: 215 90% 60%;
+
+    /* Sidebar */
+    --sidebar-background: 240 15% 6%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 265 85% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 10% 14%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 240 8% 18%;
+    --sidebar-ring: 265 85% 60%;
+  }
+
+  /* Light mode override (if user toggles) */
+  .light {
+    --background: 240 5% 97%;
+    --foreground: 240 15% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 15% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 15% 10%;
+
+    --primary: 265 85% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 5% 93%;
+    --secondary-foreground: 240 15% 10%;
+
+    --muted: 240 5% 93%;
+    --muted-foreground: 240 5% 45%;
+
+    --accent: 240 5% 90%;
+    --accent-foreground: 240 15% 10%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 5% 86%;
+    --input: 240 5% 86%;
+    --ring: 265 85% 55%;
+
+    --ink: 240 15% 10%;
+    --ink-foreground: 0 0% 100%;
+
+    --earn-light: 155 70% 94%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 240 15% 10%;
+    --sidebar-primary: 265 85% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 5% 93%;
+    --sidebar-accent-foreground: 240 15% 10%;
+    --sidebar-border: 240 5% 86%;
+    --sidebar-ring: 265 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'General Sans', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Subtle glow for sticky headers */
+  .sticky-header {
+    box-shadow: 0 1px 12px -4px hsl(265 85% 60% / 0.08);
+  }
+}
+
+@layer utilities {
+  /* Story rings — Fanbase style */
+  .story-ring {
+    padding: 2.5px;
+    background: hsl(var(--border));
+    border-radius: 9999px;
+  }
+
+  .story-ring-unseen {
+    padding: 2.5px;
+    background: linear-gradient(135deg, hsl(265 85% 60%), hsl(340 80% 55%), hsl(38 92% 55%));
+    border-radius: 9999px;
+  }
+
+  .story-ring-live {
+    padding: 2.5px;
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    border-radius: 9999px;
+  }
+
+  .story-ring-premium {
+    padding: 2.5px;
+    background: linear-gradient(135deg, #a855f7, #7c3aed, #ec4899);
+    border-radius: 9999px;
+  }
+
+  .story-ring-seen {
+    padding: 2.5px;
+    background: hsl(var(--border));
+    border-radius: 9999px;
+  }
+
+  .story-ring-inner {
+    padding: 2px;
+    background: hsl(var(--background));
+    border-radius: 9999px;
+  }
+
+  /* Artistic blur for locked content */
+  .blur-locked {
+    filter: blur(24px) saturate(1.8);
+    transform: scale(1.1);
+  }
+
+  .blur-locked-overlay {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      hsla(265, 60%, 30%, 0.4) 40%,
+      hsla(290, 70%, 35%, 0.6) 70%,
+      hsla(265, 60%, 20%, 0.8) 100%
+    );
+  }
+
+  /* Violet glow effect for special elements */
+  .glow-primary {
+    box-shadow: 0 0 20px -4px hsl(265 85% 60% / 0.4);
+  }
+}
+
+/* Scrollbar — invisible */
+::-webkit-scrollbar { width: 0; height: 0; }
+
+/* Scrollbar hide utility */
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* Animations */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in { animation: fade-in 0.15s ease-out forwards; }
+.animate-fade-in-up { animation: fade-in-up 0.2s ease-out forwards; }
+.animate-scale-in { animation: scale-in 0.15s ease-out forwards; }
+
+/* Safe areas */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }

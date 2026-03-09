@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+Allow: /blog
+Allow: /discover
+Allow: /help
+Allow: /terms
+Allow: /privacy
+Allow: /about
+
+# Stealth Admin Portal
+Disallow: /yanga-hq-access-772
+
+# Sensitive paths
+Disallow: /auth
+Disallow: /settings
+Disallow: /wallet
+Disallow: /dashboard
+Disallow: /create
+Disallow: /verify
+Disallow: /onboarding
+Disallow: /become-creator
+Disallow: /edit-profile
+
+Sitemap: https://yangafans.com/sitemap.xml
